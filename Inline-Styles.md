@@ -43,9 +43,8 @@ The rest of the usage can stay the same.
 
 You will also need to use it in conjunction with `MuiContextified` in many components. To do so simply export like so:
 ```javascript
-module.exports = MuiContextified(Radium(Messages));
+module.exports = Radium(MuiContextified(MyComponent));
 ```
-
-These functions both work by accepting a component, wrapping it in a new component with extra functionality, and then returning that enhanced component. That is why the functions can be composed like this.
+Note that the order of composition is __very important__. If you were to instead go `MuiContextified(Radium(MyComponent));` this will break for certain Mui components.
 
 Any component that you are working with that has styles specified, must use Radium. If you run across a component that isn't using Radium, but has styles defined, make sure you fix it to use Radium. If you create a new component, you must ensure that it uses Radium if you specify any styles in the component.
